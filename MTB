@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meenu Tech Blooms - Premium Flowers & Gifts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #fef7f0 0%, #fdf2f8 50%, #f0f9ff 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .category-card {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+        }
+        
+        .category-card-2 {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+        }
+        
+        .category-card-3 {
+            background: linear-gradient(45deg, #ffa726, #ff7043);
+        }
+        
+        .category-card-4 {
+            background: linear-gradient(45deg, #ab47bc, #8e24aa);
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+            height: 400px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-pink-600">Meenu Tech Blooms</div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-pink-600 font-medium">Flowers</a>
+                    <a href="#" class="text-gray-700 hover:text-pink-600 font-medium">Combos</a>
+                    <a href="#" class="text-gray-700 hover:text-pink-600 font-medium">Gifts</a>
+                    <a href="#" class="text-gray-700 hover:text-pink-600 font-medium">Plants</a>
+                    <a href="#" class="text-gray-700 hover:text-pink-600 font-medium">Occasions</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search for flowers, cakes..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 w-64">
+                        <div class="absolute left-3 top-2.5 text-gray-400">🔍</div>
+                    </div>
+                    <div class="text-gray-600 cursor-pointer">👤</div>
+                    <div class="text-gray-600 cursor-pointer relative">
+                        🛒
+                        <span class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl font-bold text-gray-800 mb-6">
+                        Welcome to <span class="text-pink-600">Meenu Tech Blooms</span>
+                    </h1>
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-6">
+                        Where Every Bloom Tells a Story
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Fresh, hand-picked flowers delivered straight to your doorstep – because every occasion deserves beauty, color, and care.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="bg-pink-600 text-white px-8 py-3 rounded-full font-semibold cursor-pointer hover:bg-pink-700 transition">
+                            Shop Bouquets
+                        </div>
+                        <div class="border-2 border-pink-600 text-pink-600 px-8 py-3 rounded-full font-semibold cursor-pointer hover:bg-pink-50 transition">
+                            Contact Us
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                        <div class="text-center">
+                            <div class="text-8xl mb-4">💐</div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Fresh Flower Bouquets</h3>
+                            <p class="text-gray-600 mb-4">Brighten every moment with our handpicked, freshly bloomed bouquets — crafted to spread joy, love, and elegance for any occasion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">What We Offer</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="category-card rounded-2xl p-8 text-white text-center cursor-pointer card-hover">
+                    <div class="text-5xl mb-4">💐</div>
+                    <h3 class="text-xl font-bold mb-2">Flower Bouquets</h3>
+                    <p class="opacity-90">Where every petal tells a story</p>
+                </div>
+                <div class="category-card-2 rounded-2xl p-8 text-white text-center cursor-pointer card-hover">
+                    <div class="text-5xl mb-4">🍫</div>
+                    <h3 class="text-xl font-bold mb-2">Chocolate Bouquets</h3>
+                    <p class="opacity-90">Where sweetness meets elegance</p>
+                </div>
+                <div class="category-card-3 rounded-2xl p-8 text-white text-center cursor-pointer card-hover">
+                    <div class="text-5xl mb-4">🎁</div>
+                    <h3 class="text-xl font-bold mb-2">Customized Gifts</h3>
+                    <p class="opacity-90">Personalized perfection for every occasion</p>
+                </div>
+                <div class="category-card-4 rounded-2xl p-8 text-white text-center cursor-pointer card-hover">
+                    <div class="text-5xl mb-4">🌙</div>
+                    <h3 class="text-xl font-bold mb-2">Midnight Surprise</h3>
+                    <p class="opacity-90">When words rest, surprises speak</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Special Combos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white shadow-lg">
+                            <div class="h-64 bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center">
+                                <div class="text-8xl">🌷</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Bouquet+Cake</h3>
+                                <p class="text-gray-600 mb-4">Blooms & Bites for every delight</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <img src="https://drive.google.com/uc?export=view&id=1udBaIxlSxeEQfS9hOWRLAQGl6MeBl-IU" alt="Bouquet+Cake Combo" class="w-full h-full object-cover rounded-lg" onerror="this.style.display='none'; this.alt='Image failed to load';">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white shadow-lg">
+                            <div class="h-64 bg-gradient-to-br from-yellow-100 to-orange-200 flex items-center justify-center">
+                                <div class="text-8xl">🍰</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Bouquet+Cake+Chocolate</h3>
+                                <p class="text-gray-600 mb-4">Three times the joy - bloom it, bake it and bite it</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <img src="https://drive.google.com/uc?export=view&id=1mENsCIbT2qCoG1Prxgu8crCusmpppaSy" alt="Bouquet+Cake+Chocolate Combo" class="w-full h-full object-cover rounded-lg" onerror="this.style.display='none'; this.alt='Image failed to load';">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white shadow-lg">
+                            <div class="h-64 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center">
+                                <div class="text-8xl">💝</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Bouquet+Cake+Chocolate+Gift</h3>
+                                <p class="text-gray-600 mb-4">Complete the celebration with every touch of joy</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Back Content 3</h3>
+                            <p class="text-gray-600">Content will be added here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white shadow-lg">
+                            <div class="h-64 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                                <div class="text-8xl">🎁</div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Bouquet+Cake+Chocolate+Gift Box</h3>
+                                <p class="text-gray-600 mb-4">One box, Endless Happiness</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back shadow-lg">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Back Content 4</h3>
+                            <p class="text-gray-600">Content will be added here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Occasions Banner -->
+    <section class="py-16 bg-gradient-to-r from-pink-500 to-purple-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-4xl font-bold mb-6">Perfect for Every Occasion</h2>
+            <p class="text-xl mb-8 opacity-90">Birthdays, Anniversaries, Valentine's Day, Mother's Day & More</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white bg-opacity-20 rounded-xl p-6 cursor-pointer hover:bg-opacity-30 transition">
+                    <div class="text-4xl mb-2">🎂</div>
+                    <div class="font-semibold">Birthday</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-xl p-6 cursor-pointer hover:bg-opacity-30 transition">
+                    <div class="text-4xl mb-2">💕</div>
+                    <div class="font-semibold">Anniversary</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-xl p-6 cursor-pointer hover:bg-opacity-30 transition">
+                    <div class="text-4xl mb-2">❤️</div>
+                    <div class="font-semibold">Valentine's</div>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-xl p-6 cursor-pointer hover:bg-opacity-30 transition">
+                    <div class="text-4xl mb-2">👩</div>
+                    <div class="font-semibold">Mother's Day</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="text-3xl">🚚</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">24/7 Delivery</h3>
+                    <p class="text-gray-600">Round-the-clock service to keep you moving forward</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="text-3xl">🌱</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Fresh & Premium</h3>
+                    <p class="text-gray-600">Hand-picked fresh flowers and premium quality products</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="text-3xl">💯</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">100% Satisfaction</h3>
+                    <p class="text-gray-600">Every petal, every treat, every gift - pure joy, always</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-pink-400 mb-4">Meenu Tech Blooms</div>
+                    <p class="text-gray-300 mb-4">A Flower shared, a smile so bright<br>Share your dreams, we'll get it right</p>
+                    <div class="flex space-x-4">
+                        <div class="text-2xl cursor-pointer hover:text-pink-400">📘</div>
+                        <div class="text-2xl cursor-pointer hover:text-pink-400">📷</div>
+                        <div class="text-2xl cursor-pointer hover:text-pink-400">🐦</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-pink-400">Bouquets</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Combos</a></li>
+                        <li><a href="#" class="hover:text-pink-400">Gifts</a></li>
+                        <li><a href="#" class="hover:text-pink-400">And Much more</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <div>📞 +91 6384990098</div>
+                        <div>✉️ meenutechblooms@gmail.com</div>
+                        <div class="📍 Chennai</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Meenu Tech Blooms. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99231441d32c9149',t:'MTc2MTA3NDA3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
